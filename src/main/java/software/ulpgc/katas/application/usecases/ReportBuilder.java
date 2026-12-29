@@ -8,7 +8,7 @@ import java.util.List;
 public class ReportBuilder {
     public Report build(List<Todo> todos) {
         List<String> titles = todos.stream()
-                .filter(todo -> !todo.completed())
+                .filter(Todo::completed)
                 .map(Todo::title)
                 .toList();
         return new Report(titles, titles.size());
