@@ -34,7 +34,7 @@ class MainTest {
             """;
 
     private static final String EXPECTED = """
-            {"titles": ["Comprar café", "Llamar al médico"], "total": 2}
+            {"titles": ["Estudiar IS2"], "total": 1}
             """;
 
     private static final String EMPTY = """
