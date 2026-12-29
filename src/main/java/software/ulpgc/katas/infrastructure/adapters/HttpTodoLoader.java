@@ -32,6 +32,7 @@ public class HttpTodoLoader implements TodoLoader {
         }
         return deserialize(response.body());
     }
+
     private HttpRequest request() {
         return HttpRequest.newBuilder()
                 .GET()
