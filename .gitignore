@@ -1,0 +1,18 @@
+# Maven y javac
+target/
+out/
+build/
+bin/
+*.class
+*.jar
+*.war
+*.zip
+*.exe
+*.log
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Salida generada por el programa
+resultado.json
