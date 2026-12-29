@@ -1,4 +1,4 @@
-package software.ulpgc.katas;
+package software.ulpgc.katas.katas;
 
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
