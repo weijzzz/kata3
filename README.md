@@ -2,8 +2,7 @@
 
 ## Objetivo
 Consultar una lista de tareas en un servicio web con `HttpClient`, convertirla en
-objetos Java con Gson y guardar en un fichero JSON las tareas completadas.
-
+objetos Java con Gson y guardar en un fichero JSON las tareas pendientes, con su identificador.
 
 ## Requisitos
 - JDK 25 o superior.
@@ -21,7 +20,7 @@ Salida:
 
 ```
 GET https://jsonplaceholder.typicode.com/todos?userId=1
-Guardadas 11 tareas en resultado.json
+Guardadas 9 tareas en resultado.json
 GET https://jsonplaceholder.typicode.com/no_existe
 Error: el servicio ha respondido con el estado 404
 GET https://jsonplaceholder.typicode.com/
@@ -30,15 +29,15 @@ GET http://localhost:1/todos
 Error de conexión: no se puede acceder al servicio
 ```
 
-La primera consulta es la correcta: `resultado.json` contiene 11 títulos y el primero es
-`et porro tempora`. Las otras tres fallan a propósito.
+La primera consulta es la correcta: `resultado.json` contiene 9 tareas y la primera tiene
+el `id` 1 y el título `delectus aut autem`. Las otras tres consultas fallan a propósito.
 
 
 ## Servicio
 `GET https://jsonplaceholder.typicode.com/todos?userId=1`
 
 Es una API pública de prueba y no necesita clave. Responde con estado 200 y una lista
-de tareas. De cada una se usan `title` y `completed`.
+de tareas. De cada una se usan `id`, `title` y `completed`.
 
 Ejemplo de respuesta:
 
@@ -54,17 +53,24 @@ Fichero generado:
 
 ```json
 {
-  "titles": [
-    "Estudiar IS2"
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Comprar café"
+    },
+    {
+      "id": 3,
+      "title": "Llamar al médico"
+    }
   ],
-  "total": 1
+  "total": 2
 }
 ```
 
 ## Estructura
 - `application/domain`: `Todo`, una tarea del servicio, y `Report`, el contenido del fichero.
 - `application/ports`: las interfaces `TodoLoader` y `ReportWriter`.
-- `application/usecases`: `ReportBuilder` selecciona las tareas completadas.
+- `application/usecases`: `ReportBuilder` selecciona las tareas pendientes.
 - `infrastructure/adapters`: `HttpTodoLoader` consulta el servicio y `JsonReportWriter`
   escribe el fichero.
 - `Main`: indica la URL y el fichero, une las piezas y muestra los errores.
@@ -78,9 +84,10 @@ no es JSON, respuesta vacía, servicio sin conexión y tiempo de espera agotado.
 Las 7 pruebas pasan.
 
 ## Repeticiones
-El código de cada una está en las etiquetas `rep1` y `rep2`.
+El código de cada una está en las etiquetas `rep1`, `rep2` y `rep3`.
 - Rep 1: títulos de las tareas pendientes.
 - Rep 2: títulos de las tareas completadas.
+- Rep 3: identificador y título de las tareas pendientes.
 
 ## Vídeo
 Pendiente.

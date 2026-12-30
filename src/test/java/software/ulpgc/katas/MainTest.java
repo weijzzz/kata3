@@ -34,11 +34,17 @@ class MainTest {
             """;
 
     private static final String EXPECTED = """
-            {"titles": ["Estudiar IS2"], "total": 1}
+            {
+              "tasks": [
+                {"id": 1, "title": "Comprar café"},
+                {"id": 3, "title": "Llamar al médico"}
+              ],
+              "total": 2
+            }
             """;
 
     private static final String EMPTY = """
-            {"titles": [], "total": 0}
+            {"tasks": [], "total": 0}
             """;
 
     private HttpServer server;

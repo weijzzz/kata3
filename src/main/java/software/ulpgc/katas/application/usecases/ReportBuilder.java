@@ -7,10 +7,10 @@ import java.util.List;
 
 public class ReportBuilder {
     public Report build(List<Todo> todos) {
-        List<String> titles = todos.stream()
-                .filter(Todo::completed)
-                .map(Todo::title)
+        List<Report.Task> tasks = todos.stream()
+                .filter(todo -> !todo.completed())
+                .map(todo -> new Report.Task(todo.id(), todo.title()))
                 .toList();
-        return new Report(titles, titles.size());
+        return new Report(tasks, tasks.size());
     }
 }
